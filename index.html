@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Solar Subjects</title>
+    <meta name="description" content="Interactive solar system of subjects with orbits, subtopics as moons, and contact section." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="site-nav">
+        <a class="brand" href="#">Solar Subjects</a>
+        <a class="contact-link" href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="solar-system" aria-label="Interactive solar system of subjects">
+        <div class="sun" aria-label="Solar Subjects - The Sun (Home)">
+          <div class="sun-core">
+            <span class="site-name">Solar Subjects</span>
+          </div>
+        </div>
+
+        <div class="orbits" aria-hidden="true"></div>
+
+        <!-- Planets (Subjects) -->
+        <div class="orbit" style="--orbit-size: 12rem; --orbit-duration: 16s">
+          <button class="planet" data-subject="math" style="--planet-color:#4fc3f7; --planet-size: 1.2rem" aria-label="Math"></button>
+        </div>
+
+        <div class="orbit" style="--orbit-size: 16rem; --orbit-duration: 22s">
+          <button class="planet" data-subject="science" style="--planet-color:#81c784; --planet-size: 1.4rem" aria-label="Science"></button>
+        </div>
+
+        <div class="orbit" style="--orbit-size: 20rem; --orbit-duration: 28s">
+          <button class="planet" data-subject="history" style="--planet-color:#ffb74d; --planet-size: 1.1rem" aria-label="History"></button>
+        </div>
+
+        <div class="orbit" style="--orbit-size: 24rem; --orbit-duration: 34s">
+          <button class="planet" data-subject="literature" style="--planet-color:#ba68c8; --planet-size: 1.3rem" aria-label="Literature"></button>
+        </div>
+
+        <div class="orbit" style="--orbit-size: 28rem; --orbit-duration: 40s">
+          <button class="planet" data-subject="art" style="--planet-color:#e57373; --planet-size: 1.2rem" aria-label="Art"></button>
+        </div>
+
+        <div class="orbit" style="--orbit-size: 32rem; --orbit-duration: 48s">
+          <button class="planet" data-subject="technology" style="--planet-color:#64b5f6; --planet-size: 1.5rem" aria-label="Technology"></button>
+        </div>
+      </section>
+
+      <!-- Subject Modal (Banner) -->
+      <div id="subject-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+        <div class="modal-backdrop" data-close></div>
+        <div class="modal-dialog" role="document">
+          <header class="modal-header">
+            <h2 id="modal-title">Subject</h2>
+            <button class="modal-close" aria-label="Close" data-close>&times;</button>
+          </header>
+          <div class="modal-body">
+            <p id="modal-summary" class="modal-summary"></p>
+            <div class="moon-orbit-field" aria-label="Subtopics as moons">
+              <div id="moons-container" class="moons-container"></div>
+            </div>
+          </div>
+          <aside id="details-panel" class="details-panel" aria-live="polite"></aside>
+        </div>
+      </div>
+
+      <!-- Contact Section -->
+      <section id="contact" class="contact">
+        <h2>Contact</h2>
+        <p>Get in touch with the developer:</p>
+        <div class="contact-grid">
+          <a class="contact-card instagram" href="https://instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+            <span class="icon">&#x1F4F7;</span>
+            <span class="label">Instagram</span>
+          </a>
+          <a class="contact-card linkedin" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+            <span class="icon">in</span>
+            <span class="label">LinkedIn</span>
+          </a>
+          <a class="contact-card email" href="mailto:developer@example.com?subject=Hello%20from%20Solar%20Subjects" aria-label="Email">
+            <span class="icon">@</span>
+            <span class="label">Email</span>
+          </a>
+        </div>
+
+        <form id="contact-form" class="contact-form" autocomplete="on">
+          <div class="field">
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" required />
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" required />
+          </div>
+          <div class="field">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="4" required></textarea>
+          </div>
+          <button type="submit" class="send-btn">Send</button>
+          <p class="form-note">This will open your email app using a mailto link.</p>
+        </form>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>&copy; <span id="year"></span> Solar Subjects</p>
+    </footer>
+
+    <script src="./script.js" defer></script>
+  </body>
+  </html>
+
